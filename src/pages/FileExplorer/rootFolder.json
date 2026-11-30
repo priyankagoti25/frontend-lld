@@ -1,0 +1,96 @@
+[
+    {
+        "id": "1",
+        "name": "public",
+        "isFolder": true,
+        "children": [
+            {
+                "id": "2",
+                "name": "index.html",
+                "isFolder": false
+            }
+        ]
+    },
+    {
+        "id": "3",
+        "name": "src",
+        "isFolder": true,
+        "children": [
+            {
+                "id": "4",
+                "name": "components",
+                "isFolder": true,
+                "children": [
+                    {
+                        "id": "5",
+                        "name": "Button.tsx",
+                        "isFolder": false
+                    },
+                    {
+                        "id": "6",
+                        "name": "MainLayout.tsx",
+                        "isFolder": false
+                    }
+                ]
+            },
+            {
+                "id": "7",
+                "name": "pages",
+                "isFolder": true,
+                "children": [
+                    {
+                        "id": "8",
+                        "name": "AutoCompleteSearch",
+                        "isFolder": true,
+                        "children": [
+                            {
+                                "id": "9",
+                                "name": "index.tsx",
+                                "isFolder": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "10",
+                        "name": "FileExplorer",
+                        "isFolder": true,
+                        "children": [
+                            {
+                                "id": "11",
+                                "name": "index.tsx",
+                                "isFolder": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "12",
+                        "name": "Home",
+                        "isFolder": true,
+                        "children": [
+                            {
+                                "id": "13",
+                                "name": "index.tsx",
+                                "isFolder": false
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "14",
+                "name": "App.tsx",
+                "isFolder": false
+            },
+            {
+                "id": "15",
+                "name": "index.css",
+                "isFolder": false
+            },
+            {
+                "id": "16",
+                "name": "main.tsx",
+                "isFolder": false
+            }
+        ]
+    }
+]
