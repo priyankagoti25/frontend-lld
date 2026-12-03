@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Button from "../../../components/Button";
 import Suggestions from "./Suggestions";
 
@@ -10,23 +10,39 @@ const AutoComplete = () => {
   const [activeIndex, setActiveIndex] = useState(-1);
   const [hide, setHide] = useState(false);
 
+  const debounce = <TArgs extends unknown[]>(
+    fn: (...args: TArgs) => void,
+    delay: number,
+  ) => {
+    let timerId: ReturnType<typeof setTimeout>;
+    return function (...args: TArgs) {
+      clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        fn(...args);
+      }, delay);
+    };
+  };
+  const setInputValDebounce = useMemo(() => debounce(setInputVal, 500), []);
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputVal(event.target.value);
+    setInputValDebounce(event.target.value);
     setDisplayVal(event.target.value);
     setActiveIndex(-1);
     setHide(false);
   };
-  const filterData = data.filter((d) =>
-    d.toLowerCase().includes(inputVal.toLowerCase()),
-  );
-  const suggestionData = [inputVal, ...filterData];
+  const filterData = useMemo(() => {
+    console.log("getting filterdata data...");
+    return data.filter((d) => d.toLowerCase().includes(inputVal.toLowerCase()));
+  }, [inputVal]);
+  const suggestionData = useMemo(() => {
+    console.log("getting suggestion data...");
+    return [inputVal, ...filterData];
+  }, [inputVal, filterData]);
   const onSelect = (val: string) => {
     setInputVal(val);
     setDisplayVal(val);
     setActiveIndex(-1);
     setHide(true);
   };
-
   const handleKeyUpDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -42,7 +58,7 @@ const AutoComplete = () => {
       setActiveIndex(prevIndex);
       setDisplayVal(suggestionData[prevIndex]);
     }
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && activeIndex >= 0) {
       event.preventDefault();
       onSelect(suggestionData[activeIndex]);
     }

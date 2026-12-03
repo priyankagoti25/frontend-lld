@@ -7,7 +7,6 @@ interface SuggestionsProps {
 }
 
 const Suggestions = ({ activeIndex, data, onSelect }: SuggestionsProps) => {
-  console.log("suggestions---", data);
   return (
     <div className="items-start flex flex-col border border-violet-400 rounded-lg w-full">
       {data.map((d, index) => (
