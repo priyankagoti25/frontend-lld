@@ -16,6 +16,12 @@ const Home = () => {
       >
         File Explorer
       </Link>
+      <Link
+        to="/infinite-scroll"
+        className="px-3 py-2 font-medium text-center text-neutral-800 bg-green-300 rounded-lg"
+      >
+        Infinite Scroll
+      </Link>
     </div>
   );
 };

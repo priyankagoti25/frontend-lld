@@ -3,6 +3,7 @@ import AutoCompleteSearch from "./pages/AutoCompleteSearch";
 import Home from "./pages/Home";
 import FileExplorer from "./pages/FileExplorer";
 import MainLayout from "./components/MainLayout";
+import InfiniteScroll from "./pages/InfiniteScroll";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             element={<AutoCompleteSearch />}
           />
           <Route path="/file-explorer" element={<FileExplorer />} />
+          <Route path="/infinite-scroll" element={<InfiniteScroll />} />
         </Route>
       </Routes>
     </div>
